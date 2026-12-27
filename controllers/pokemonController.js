@@ -4,6 +4,7 @@ const PokemonTeam = require("../models/pokemon-team");
 
 const MAX_TEAM_SIZE = 6;
 const MAX_NAME_LENGTH = 50;
+const MAX_TEAMS_PER_USER = 100;
 
 /**
  * Build a safe team update from the request body. Only `name` and
@@ -62,6 +63,10 @@ exports.pokemon_team_by_id = async (req, res) => {
 exports.create_pokemon_team = async (req, res) => {
   const { team, error } = parseTeamInput(req.body);
   if (error) return res.status(400).json({ error });
+  // Stop one account from filling the database.
+  if ((await PokemonTeam.countDocuments({ user: req.userId })) >= MAX_TEAMS_PER_USER) {
+    return res.status(409).json({ error: `You can have at most ${MAX_TEAMS_PER_USER} teams` });
+  }
   const newTeam = await PokemonTeam.create({ ...team, user: req.userId });
   res.status(201).json(newTeam);
 };
@@ -74,7 +79,7 @@ exports.update_pokemon_team = async (req, res) => {
   const team = await PokemonTeam.findOneAndUpdate(
     { _id: req.params.id, user: req.userId },
     { $set: update },
-    { new: true, runValidators: true }
+    { returnDocument: "after", runValidators: true }
   );
   if (!team) return res.status(404).json({ error: "Not found" });
   res.json(team);

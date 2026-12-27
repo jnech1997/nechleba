@@ -5,6 +5,7 @@ const helmet = require("helmet");
 const compression = require("compression");
 const cookieParser = require("cookie-parser");
 const apiRouter = require("./routes/api");
+const { apiLimiter } = require("./middleware/rateLimit");
 
 const app = express();
 const distDir = path.join(__dirname, "portfolio", "dist", "portfolio");
@@ -16,7 +17,9 @@ app.disable("x-powered-by");
 if (process.env.NODE_ENV === "production") {
   app.use((req, res, next) => {
     if (req.header("x-forwarded-proto") !== "https") {
-      return res.redirect(301, `https://${req.hostname}${req.originalUrl}`);
+      // Use the Host header, not req.hostname: with "trust proxy", req.hostname
+      // reads X-Forwarded-Host, which the client can set.
+      return res.redirect(301, `https://${req.headers.host}${req.originalUrl}`);
     }
     next();
   });
@@ -66,7 +69,7 @@ app.use(
   })
 );
 
-app.use("/api", apiRouter);
+app.use("/api", apiLimiter, apiRouter);
 
 // Unknown API routes return JSON 404 instead of the SPA.
 app.use("/api", (req, res) => res.status(404).json({ error: "Not found" }));

@@ -15,6 +15,7 @@ mongoose.set("bufferCommands", false);
 const bcrypt = require("bcryptjs");
 const app = require("../app");
 const User = require("../models/user");
+const PokemonTeam = require("../models/pokemon-team");
 const { parseTeamInput } = require("../controllers/pokemonController");
 const { validateEnv } = require("../config/env");
 
@@ -184,4 +185,19 @@ test("login runs bcrypt even when the user does not exist", async (t) => {
   const res = await post("/api/login", { username: "nobody", password: "whatever123" });
   assert.equal(res.status, 400);
   assert.equal(compare.mock.callCount(), 1);
+});
+
+test("creating a team is refused once the account has 100 teams", async (t) => {
+  const create = t.mock.method(PokemonTeam, "create", async (team) => team);
+  let count = 100;
+  t.mock.method(PokemonTeam, "countDocuments", async () => count);
+  assert.equal((await post("/api/pokemonteam", { name: "Extra" }, authHeaders)).status, 409);
+  assert.equal(create.mock.callCount(), 0);
+  count = 99;
+  assert.equal((await post("/api/pokemonteam", { name: "Last" }, authHeaders)).status, 201);
+});
+
+test("routes without a stricter limit still have the general rate limit", async () => {
+  const res = await fetch(`${base}/api/logout`, { method: "POST" });
+  assert.match(res.headers.get("ratelimit"), /limit=600/);
 });
