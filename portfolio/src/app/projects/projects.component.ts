@@ -26,14 +26,14 @@ export class ProjectsComponent implements AfterViewInit, OnInit {
       description: "Glose French Assistant",
     },
     {
-      href: "https://github.com/jnech1997/superfan",
-      pathImg: "../assets/images/superfan.png",
-      description: "Superfan Sports App",
-    },
-    {
       href: "https://trattoriapelliccia.it",
       pathImg: "../assets/images/angular.png",
       description: "Trattoria Pelliccia",
+    },
+    {
+      href: "https://github.com/jnech1997/superfan",
+      pathImg: "../assets/images/superfan.png",
+      description: "Superfan Sports App",
     },
     {
       href: "https://jnech1997.github.io/tarot/",
