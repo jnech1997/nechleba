@@ -13,31 +13,31 @@ const routes: Routes = [
   {
     path: "",
     component: ProjectsComponent,
-    data: { breadcrumb: "Projects" },
+    data: { breadcrumb: "MENU.PROJECTS" },
     children: [
       {
         path: "mandelbrot",
         component: MandelbrotComponent,
-        data: { breadcrumb: "Mandelbrot" },
+        data: { breadcrumb: "BREADCRUMB.MANDELBROT" },
       },
       {
         path: "sandbox",
         component: SandboxComponent,
-        data: { breadcrumb: "Sandbox" },
+        data: { breadcrumb: "BREADCRUMB.SANDBOX" },
         children: [
           {
             path: "pokemonteam",
             component: PokemonTeamListComponent,
             canActivate: [AuthGuard],
             data: {
-              breadcrumb: "Pokemon Teams",
+              breadcrumb: "BREADCRUMB.POKEMON_TEAMS",
             },
           },
           {
             path: "pokemonteam/new",
             component: PokemonTeamBuilderComponent,
             data: {
-              breadcrumb: "Pokemon Builder",
+              breadcrumb: "BREADCRUMB.POKEMON_BUILDER",
             },
           },
           {
@@ -45,24 +45,24 @@ const routes: Routes = [
             component: PokemonTeamBuilderComponent,
             canActivate: [AuthGuard],
             data: {
-              breadcrumb: "Pokemon Builder",
+              breadcrumb: "BREADCRUMB.POKEMON_BUILDER",
             },
           },
           {
             path: "signup",
             component: LoginComponent,
-            data: { signup: true, breadcrumb: "Sign Up" },
+            data: { signup: true, breadcrumb: "LOGIN.SIGN_UP" },
           },
           {
             path: "login",
             component: LoginComponent,
-            data: { signup: false, breadcrumb: "Login" },
+            data: { signup: false, breadcrumb: "LOGIN.LOGIN" },
           },
           {
             path: "profile",
             component: ProfileComponent,
             canActivate: [AuthGuard],
-            data: { breadcrumb: "Profile" },
+            data: { breadcrumb: "PROFILE.HEADER_PROFILE" },
           },
         ],
       },

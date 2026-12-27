@@ -4,13 +4,15 @@ import { BreadcrumbComponent } from './breadcrumb.component';
 import { BreadcrumbService } from './breadcrumb.service';
 import { MatButtonModule as MatButtonModule } from '@angular/material/button';
 import { RouterModule } from '@angular/router';
+import { TranslateModule } from '@ngx-translate/core';
 
 @NgModule({
   declarations: [BreadcrumbComponent],
   imports: [
     CommonModule,
     MatButtonModule,
-    RouterModule
+    RouterModule,
+    TranslateModule
   ],
   providers: [
     BreadcrumbService

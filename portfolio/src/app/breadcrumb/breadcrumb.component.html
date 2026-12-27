@@ -2,8 +2,8 @@
   <ul class="breadcrumbs">
     @for (breadcrumb of (breadcrumbs$ | async); track breadcrumb) {
       <li>
-        <button mat-button routerLink="{{breadcrumb.url}}" [attr.aria-label]="'{{ breadcrumb.label }}'">
-          {{ breadcrumb.label }}
+        <button mat-button routerLink="{{breadcrumb.url}}" [attr.aria-label]="breadcrumb.label | translate">
+          {{ breadcrumb.label | translate }}
         </button>
       </li>
     }

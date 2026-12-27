@@ -4,7 +4,7 @@ import { BehaviorSubject } from 'rxjs';
 import { filter } from 'rxjs/operators';
 
 export interface Breadcrumb {
-  label: string;
+  label: string; // translation key, or the raw URL segment for 'id' breadcrumbs
   url: string;
 }
 
