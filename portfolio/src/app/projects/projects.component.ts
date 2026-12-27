@@ -21,9 +21,24 @@ export class ProjectsComponent implements AfterViewInit, OnInit {
       description: "GPT Moodboard Generator",
     },
     {
+      href: "https://github.com/jnech1997/glose",
+      pathImg: "../assets/images/glose.png",
+      description: "Glose French Assistant",
+    },
+    {
+      href: "https://github.com/jnech1997/superfan",
+      pathImg: "../assets/images/superfan.png",
+      description: "Superfan Sports App",
+    },
+    {
       href: "https://trattoriapelliccia.it",
       pathImg: "../assets/images/angular.png",
       description: "Trattoria Pelliccia",
+    },
+    {
+      href: "https://jnech1997.github.io/tarot/",
+      pathImg: "../assets/images/tarot.png",
+      description: "Tarot Reader",
     },
     {
       routerLink: "./sandbox/pokemonteam/new",
@@ -36,15 +51,35 @@ export class ProjectsComponent implements AfterViewInit, OnInit {
       description: "Mandelbrot Set",
     },
     {
-      href: "https://github.com/jnech1997/matrix",
-      pathImg: "../assets/images/java.png",
-      description: "Matrix Calculator",
+      href: "https://github.com/jnech1997/spotify-sorter",
+      pathImg: "../assets/images/spotify-sorter.png",
+      description: "Spotify Playlist Sorter",
     },
     {
       href: "https://github.com/jnech1997/Othello",
       pathImg: "../assets/images/ocaml.jpg",
       description: "Othello in OCaml",
-    }
+    },
+    {
+      href: "https://github.com/jnech1997/dailyword",
+      pathImg: "../assets/images/dailyword.png",
+      description: "Daily Word",
+    },
+    {
+      href: "https://github.com/jnech1997/matrix",
+      pathImg: "../assets/images/java.png",
+      description: "Matrix Calculator",
+    },
+    {
+      href: "https://jnech1997.github.io/projects/d3GraphVisualization/index.html",
+      pathImg: "../assets/images/d3.png",
+      description: "D3 Graph Visualization",
+    },
+    {
+      href: "https://jnech1997.github.io/",
+      pathImg: "../assets/images/previous-website.png",
+      description: "Previous Website",
+    },
   ];
 
   constructor(private cdr: ChangeDetectorRef) {}
